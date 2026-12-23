@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aaditya Auti</title>
+<meta name="description" content="Aaditya Auti, robotics engineer in Dortmund. ROS 2 navigation, SLAM, motion planning and manipulation, from simulation to real robots.">
+<meta name="theme-color" content="#0c323b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Aaditya Auti, robotics engineer">
+<meta property="og:description" content="ROS 2 navigation, SLAM, motion planning and manipulation, from simulation to real robots.">
+<link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// Theme: the visitor's own choice if there is one, otherwise what their device uses. Set before the page paints.
+{
+  let saved; try { saved = localStorage.getItem("look"); } catch {}
+  const device = matchMedia("(prefers-color-scheme: dark)"), root = document.documentElement;
+  const set = look => { root.dataset.look = look; const b = document.getElementById("look"); b?.setAttribute("aria-pressed", look === "dark"); dispatchEvent(new Event("look")); };
+  set(saved || (device.matches ? "dark" : "light"));
+  device.addEventListener("change", e => { if (!saved) set(e.matches ? "dark" : "light"); });
+  addEventListener("DOMContentLoaded", () => {
+    set(root.dataset.look);
+    // The menu bar asks a question at the top of the page and shows the name once the visitor scrolls.
+    const named = () => root.classList.toggle("scrolled", scrollY > 40); named(); addEventListener("scroll", named, { passive: true });
+    document.getElementById("look").addEventListener("click", () => { saved = root.dataset.look === "dark" ? "light" : "dark"; try { localStorage.setItem("look", saved); } catch {} set(saved); });
+  });
+}
+</script>
+</head>
+<body>
+<header>
+  <p class="who"><span>Who builds these robots?</span><a href="#top">Aaditya Auti</a></p>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><button id="look" aria-label="Dark theme" title="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></svg></button></nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div id="stage">
+    <div id="cell"><p class="fall" aria-hidden="true">Aaditya Auti</p><canvas id="arm" role="img" aria-label="In the dark, a small 3D figure of Aaditya hands letters to a UR10 robot arm, which sets them on two shelves. The figure jumps to put up the last letter. The lights come up, the letters spell Aaditya Auti, and the figure waves."></canvas></div>
+  </div>
+  <div class="intro">
+    <h1>I build robots that work alongside people</h1>
+    <div>
+      <p>I'm a robotics engineer working with cobots and mobile robots, and now moving into humanoids. I'm also an M.Sc. student in Automation and Robotics at TU Dortmund. I take motion planning, perception and navigation from simulation onto real hardware.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <nav class="index" aria-label="All projects">
+    <ol>
+      <li><a href="#p-sort">Two cobots that sort parcels</a></li>
+      <li><a href="#p-nav">Autonomous navigation, simulation to real robot</a></li>
+      <li><a href="#p-serve">Restaurant serving robot</a></li>
+      <li><a href="#p-bo">Bayesian optimization for bioreactors</a></li>
+      <li><a href="#p-ar">Home automation through augmented reality</a></li>
+      <li><a href="#p-fsm">Reactive obstacle avoidance</a></li>
+      <li><a href="#p-slam">SLAM navigation on a small robot</a></li>
+      <li><a href="#p-flock">Flocking simulation</a></li>
+      <li><a href="#p-guide">Guide robot</a></li>
+      <li><a href="#p-lab">Smart lab security system</a></li>
+      <li><a href="#p-mask">Face mask detection</a></li>
+      <li><a href="#p-robocon">RoboCon competition robots</a></li>
+      <li><a href="#p-qr">QR code and barcode scanner</a></li>
+      <li><a href="#p-turtle">Turtlesim shapes in ROS</a></li>
+      <li><a href="#p-fusion">Differential drive robot design</a></li>
+      <li><a href="#p-small">Seven Arduino builds</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <div class="txt">
+      <h3 id="p-sort">Two cobots that sort parcels</h3>
+      <p class="meta">Vargikaran Bots, e-Yantra, Feb to Sept 2024</p>
+      <p>A pick-and-place cell for warehouse sorting with two UR5 arms.</p>
+      <ul class="facts">
+        <li><b>Motion:</b> both arms are planned with MoveIt, from the grasp on the belt to the drop.</li>
+        <li><b>Vision:</b> OpenCV reads colours and QR codes on the moving belt in real time and sorts more than five package categories.</li>
+        <li><b>Hardware:</b> runs on a Raspberry Pi, with an RPLiDAR to sense the surroundings.</li>
+        <li><b>Delivery:</b> each handoff sends a confirmation email with a live location tag.</li>
+      </ul>
+      <p class="tags">MoveIt, ROS, OpenCV, Raspberry Pi, RPLiDAR</p>
+    </div>
+    <figure>
+      <div id="sort"><img class="pic" src="img/dual-ur5.webp" width="1400" height="760" alt="Two robot arms pick blue and tan parcels off a moving conveyor and drop them into matching bins" loading="lazy"><canvas id="line" aria-hidden="true"></canvas></div>
+      <figcaption class="row">3D simulation of the cell. Each arm sorts one colour.<button id="pause" hidden>Pause</button></figcaption>
+    </figure>
+  </article>
+
+  <article>
+    <div class="txt">
+      <h3 id="p-nav">Autonomous navigation, from simulation to a real robot</h3>
+      <p class="meta">TU Dortmund lab, June to July 2026</p>
+      <p>A complete ROS 2 navigation stack for TurtleBot3, moved from Gazebo to a physical robot with a Raspberry Pi and an RPLiDAR.</p>
+      <ul class="facts">
+        <li><b>Mapping:</b> point cloud mapping with NDT scan matching, from sensor input to a map the robot can drive on.</li>
+        <li><b>Localisation:</b> AMCL and TF2 frames, checked in simulation and on the real robot.</li>
+        <li><b>Global planning:</b> RRT and PRM on the lab map, with a 15 cm safety margin around walls, followed by path smoothing.</li>
+        <li><b>Local planning:</b> a TEB planner follows the path five times a second and keeps 10 cm away from obstacles.</li>
+        <li><b>Software:</b> Nav2 action clients, publishers and subscribers, built with CMake and colcon. MATLAB plans the path and sends the commands.</li>
+        <li><b>On hardware:</b> I wired and calibrated the sensors, set up remote monitoring over SSH, and fixed sim time, TF timestamp and spawn timing faults.</li>
+      </ul>
+      <p class="tags">ROS 2 Humble, Nav2, TF2, Gazebo, MATLAB, CMake</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/ros2-nav-slam-turtlebot3-TU-Dortmund-Lab">Code and report</a></p>
+    </div>
+    <figure class="demo">
+      <canvas id="map" role="img" aria-label="Map of a robot lab. A robot plans a path around the walls and drives to a goal."></canvas>
+      <div class="bar">
+        <p id="stat" aria-live="polite"></p>
+        <div class="seg" role="group" aria-label="Planner"><button id="rrt" aria-pressed="true">RRT</button><button id="prm" aria-pressed="false">PRM</button></div>
+        <button id="rand">New goal</button>
+      </div>
+      <figcaption>Tap the floor to send the robot there. This is the lab map from the project, with small browser versions of both planners.</figcaption>
+    </figure>
+  </article>
+
+  <article id="p-serve" class="wide">
+    <figure>
+      <div id="cafe"><img class="pic" src="img/serving-robot.webp" width="1400" height="700" alt="Serving robot with three lit trays and a friendly face in a small restaurant" loading="lazy"><canvas id="floor" aria-hidden="true"></canvas></div>
+      <div class="bar" id="service" hidden>
+        <p id="order" aria-live="polite">Tap a table to order.</p>
+        <div class="seg" role="group" aria-label="Order for table"><button data-table="1" aria-label="Table 1">1</button><button data-table="2" aria-label="Table 2">2</button><button data-table="3" aria-label="Table 3">3</button><button data-table="4" aria-label="Table 4">4</button></div>
+        <button id="near" aria-pressed="false">Close-up</button>
+        <button id="hold">Pause</button>
+      </div>
+      <figcaption>Tap a table and the robot plans a path, drives there and serves. The pale area is what its lidar sees. This is a new 3D design for this page, not the original robot.</figcaption>
+    </figure>
+    <div class="txt">
+      <h3>A robot that serves restaurant tables</h3>
+      <p class="meta">ROS Mentorship Program, Rigbetel Labs, June 2021 to July 2023</p>
+      <p>A food-serving AGV that I designed end to end and that drives from table to table on its own.</p>
+      <p class="tags">ROS, SLAM, AMCL, Raspberry Pi, RPLiDAR</p>
+    </div>
+    <ul class="facts">
+      <li><b>Mechanics:</b> the full 3D design of the robot.</li>
+      <li><b>Electronics:</b> built around a Raspberry Pi, an RPLiDAR and a Cytron MD10 motor driver.</li>
+      <li><b>Navigation:</b> SLAM to map the room and AMCL to localise, running on the real robot.</li>
+      <li><b>Training:</b> made during the ROS Mentorship Program at Rigbetel Labs in Pune, which I completed with a certificate.</li>
+    </ul>
+  </article>
+
+  <div class="two">
+    <article>
+      <h3 id="p-bo">49% more yield with Bayesian optimization</h3>
+      <p class="meta">MultiscaleBO, Apr to July 2026</p>
+      <div class="bars" role="img" aria-label="Yield: Bayesian optimization 20.9 milligrams per litre, Latin hypercube sampling 14.0">
+        <p>Bayesian optimization</p><div><i style="width:100%"></i><b>20.9 mg/L</b></div>
+        <p>Latin hypercube sampling (baseline)</p><div><i class="base" style="width:67%"></i><b>14.0 mg/L</b></div>
+      </div>
+      <p>Which experiment should a lab run next when each one is expensive? This Python pipeline decides.</p>
+      <ul class="facts">
+        <li><b>Loop:</b> it queries noisy virtual bioreactors, updates a surrogate model and picks the next experiment.</li>
+        <li><b>Limit:</b> only a fixed number of evaluations is allowed.</li>
+        <li><b>Result:</b> 20.9 against 14.0 mg/L for the Latin hypercube baseline, about 49% more yield.</li>
+        <li><b>Report:</b> method and results written up in IEEE format.</li>
+      </ul>
+      <p class="tags">Python, Bayesian optimization, surrogate modelling</p>
+    </article>
+    <article>
+      <h3 id="p-ar">Home automation through augmented reality</h3>
+      <p class="meta">Published in IJIRT, 2022</p>
+      <p>A phone switches the appliances in a room through an augmented reality interface.</p>
+      <ul class="facts">
+        <li><b>Control:</b> an ESP-32 switches four relays, one for each appliance.</li>
+        <li><b>Three ways to switch:</b> the AR interface, the Blynk phone app, or normal wall switches.</li>
+        <li><b>Connection:</b> MQTT over Wi-Fi. The phone shows the state of every relay.</li>
+        <li><b>Door lock:</b> an R305 fingerprint sensor.</li>
+        <li><b>Hardware:</b> I designed the board in EasyEDA, from schematic to lab prototype, with SPI, I2C and UART peripherals.</li>
+      </ul>
+      <p class="cite">A. Auti, B. Kolekar, S. Surve, T. Lad and S. Patil, “IoT based Home Automation System using Augmented Reality,” International Journal of Innovative Research in Technology, vol. 8, no. 9, pp. 81 to 85, 2022.</p>
+      <p class="tags">ESP-32, MQTT, Blynk, augmented reality, EasyEDA</p>
+      <p class="links"><a href="https://ijirt.org/article?manuscript=153819">Read the paper</a></p>
+    </article>
+  </div>
+
+  <div class="two">
+    <article id="p-fsm">
+      <figure><svg viewBox="0 0 700 500" role="img" aria-label="Speed against distance to the nearest obstacle: full speed beyond 50 centimetres, slowing down below that, standing still under 15 centimetres">
+        <path d="M80 60V400H660" fill="none" style="stroke:var(--soft)" stroke-width="2"/>
+        <path d="M80 400H200V60H80Z" style="fill:var(--copper)" opacity=".18"/><path d="M200 60H480V400H200Z" style="fill:var(--trace)" opacity=".12"/>
+        <path d="M80 400H200L480 110H660" fill="none" style="stroke:var(--copper)" stroke-width="6" stroke-linejoin="round"/>
+        <g font-size="22" style="fill:var(--ink)"><text x="80" y="42">Speed</text><text x="140" y="96" text-anchor="middle">Stop</text><text x="340" y="96" text-anchor="middle">Slow down</text><text x="570" y="90" text-anchor="middle">Full speed</text><text x="200" y="434" text-anchor="middle">15 cm</text><text x="480" y="434" text-anchor="middle">50 cm</text><text x="660" y="474" text-anchor="end">Distance to the nearest obstacle</text></g>
+      </svg><figcaption>The speed rule, with the values from the code</figcaption></figure>
+      <h3>Reactive obstacle avoidance</h3>
+      <p class="meta">TurtleBot3 in simulation, 2026</p>
+      <p>The robot drives without a map and reacts to what its laser scanner sees.</p>
+      <ul class="facts">
+        <li><b>Two state machines</b> run side by side, one for speed and one for steering, ten times a second.</li>
+        <li><b>Speed:</b> slows down from 50 cm and stops at 15 cm. Top speed is 0.18 m/s.</li>
+        <li><b>Steering:</b> turns away from the nearest obstacle, at full turn rate from 25 cm.</li>
+        <li><b>No dithering:</b> the robot finishes a turn before it chooses again, so it does not swing left and right in tight corners.</li>
+        <li><b>Also inside:</b> driving to waypoints with a Nav2 action client.</li>
+      </ul>
+      <p class="tags">ROS 2 Humble, MATLAB, Nav2, Gazebo</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/Obstacle-Avoidance-with-ROS">Code</a></p>
+    </article>
+    <article id="p-slam">
+      <figure><img src="img/small-robot.webp" width="1100" height="786" alt="Small white robot with two large black wheels and a round lidar on top" loading="lazy"><figcaption>Rendered from my CAD model</figcaption></figure>
+      <h3>SLAM navigation on a small robot</h3>
+      <p class="meta">2021</p>
+      <p>A robot 17 cm wide that maps a room in Gazebo, finds itself on the map and drives to any point you click.</p>
+      <ul class="facts">
+        <li><b>Robot:</b> my own CAD model, turned into a ROS model with two driven wheels, a caster and a 360 degree lidar.</li>
+        <li><b>Mapping:</b> gmapping with 80 particles and a 5 cm grid.</li>
+        <li><b>Localisation:</b> AMCL.</li>
+        <li><b>Driving:</b> move_base with the DWA local planner, up to 0.22 m/s, stopping within 5 cm of the goal.</li>
+      </ul>
+      <p class="tags">ROS, gmapping, AMCL, DWA, Gazebo, RViz</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/SLAM-based-Navigation-Stack">Code</a><a href="https://www.youtube.com/watch?v=6oAASgKlWSk">Video</a></p>
+    </article>
+    <article id="p-flock">
+      <figure><canvas id="flock" role="img" aria-label="Fifty small arrows move in groups and scatter when a larger copper arrow, the predator, comes close"></canvas><figcaption class="row">Live, with my MATLAB rules. The copper arrow hunts.<button id="still" hidden>Pause</button></figcaption></figure>
+      <h3>Flocking simulation</h3>
+      <p class="meta">TU Dortmund, 2026</p>
+      <p>A swarm without a leader. Together the agents move like a flock of birds.</p>
+      <ul class="facts">
+        <li><b>Three rules:</b> keep a distance, match the direction of your neighbours, stay with the group.</li>
+        <li><b>Local view:</b> each of the 50 agents sees only its neighbours within 15 units, in a world of 100 by 100.</li>
+        <li><b>Predator:</b> slightly faster than the flock. The group splits around it and joins again afterwards.</li>
+        <li><b>Result:</b> starting from random positions, stable groups form within about 50 steps.</li>
+      </ul>
+      <p class="tags">MATLAB, multi-agent simulation</p>
+    </article>
+    <article id="p-guide">
+      <figure><div id="guide"><img src="img/guide-robot.webp" width="1100" height="786" alt="Tall white robot on four wheels with a tablet on top and a lidar near the base" loading="lazy"><canvas id="turn" aria-hidden="true"></canvas></div><figcaption class="row">My CAD model. Drag to turn it.<button id="rest" hidden>Pause</button></figcaption></figure>
+      <h3>Guide robot</h3>
+      <p class="meta">2021</p>
+      <p>A one metre tall robot on four wheels, with a tablet on top.</p>
+      <ul class="facts">
+        <li><b>Design:</b> a base with four motors and a battery, a stand for the tablet, and mounts for a lidar, a camera and a Raspberry Pi.</li>
+        <li><b>Simulation:</b> I turned the 3D design into a ROS model that drives in Gazebo with a differential drive controller.</li>
+        <li><b>Details:</b> the wheels, the lidar and the hinged cover plate move as separate joints.</li>
+      </ul>
+      <p class="tags">ROS, URDF, Gazebo, CAD</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/Guide-Robot">Code</a></p>
+    </article>
+    <article id="p-lab">
+      <figure><img src="img/smart-lab.webp" width="890" height="504" alt="Circuit diagram with a display, sensors, a solenoid lock and four relays" loading="lazy"><figcaption>Circuit diagram</figcaption></figure>
+      <h3>Smart lab security system</h3>
+      <p class="meta">Diploma project at Thakur Polytechnic, Mumbai, team of four, 2018 to 2019</p>
+      <p>A door and light controller for a college laboratory.</p>
+      <ul class="facts">
+        <li><b>Door:</b> an R305 fingerprint sensor opens a solenoid lock.</li>
+        <li><b>People counter:</b> two infrared sensors count who enters, and an LCD shows the number.</li>
+        <li><b>Light:</b> a motion sensor switches it through a relay, which saves power.</li>
+        <li><b>Messages:</b> a SIM800L GSM module sends text messages to one or more phones.</li>
+        <li><b>Power cut:</b> a backup supply takes over by itself.</li>
+      </ul>
+      <p class="tags">Arduino Uno, R305, SIM800L, relays, C++</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/Smart-Lab-Security-System">Report and circuit</a></p>
+    </article>
+    <article id="p-mask">
+      <figure><img src="img/face-mask.webp" width="640" height="480" alt="Training curves over 20 epochs. Test accuracy ends at about 0.91." loading="lazy"><figcaption>Training curves from the project</figcaption></figure>
+      <h3>Face mask detection</h3>
+      <p class="meta">2020</p>
+      <p>Finds faces in a live camera picture and shows whether each person wears a mask.</p>
+      <ul class="facts">
+        <li><b>Two steps:</b> one network finds the faces, a second one decides mask or no mask.</li>
+        <li><b>Classifier:</b> MobileNetV2, pretrained on ImageNet, with a new final part trained for this task.</li>
+        <li><b>Data:</b> about 3,800 photos, half with masks and half without, 20% kept for testing.</li>
+        <li><b>Result:</b> about 91% accuracy on the test photos after 20 epochs.</li>
+      </ul>
+      <p class="tags">Python, OpenCV, TensorFlow, Keras</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/Face-Mask-Recognation-">Code</a><a href="https://www.youtube.com/watch?v=Un7AXCsYzfo">Video</a></p>
+    </article>
+  </div>
+
+  <div class="two">
+    <article id="p-robocon">
+      <h3>RoboCon competition robots</h3>
+      <p class="meta">RGIT Robotics Club, 2020 to 2022</p>
+      <p>As head of electronics I led the electrical engineering of the club’s competition robots.</p>
+      <ul class="facts">
+        <li><b>My part:</b> PCB layouts, power management and battery distribution, built for the high stress of competition.</li>
+        <li><b>Method:</b> I simulated the custom boards before we built them.</li>
+        <li><b>Results:</b> All India Ranks 8 and 13 in the design and fabrication stages at RoboCon 2021 and 2022.</li>
+        <li><b>Other events:</b> national and international competitions, including Cozmo Clench at IIT Bombay.</li>
+      </ul>
+      <p class="tags">PCB design, power distribution, team lead</p>
+    </article>
+    <article id="p-qr">
+      <h3>QR code and barcode scanner</h3>
+      <p class="meta">University of Mumbai, team of four, 2021</p>
+      <p>Reads QR codes and barcodes from a live camera.</p>
+      <ul class="facts">
+        <li><b>Reading:</b> decodes every code in the picture, frame by frame.</li>
+        <li><b>Display:</b> draws a box around each code and writes its content next to it.</li>
+        <li><b>Storage:</b> saves the content to a text file.</li>
+      </ul>
+      <p class="tags">Python, OpenCV, pyzbar</p>
+    </article>
+    <article id="p-turtle">
+      <h3>Turtlesim shapes in ROS</h3>
+      <p class="meta">ROS Mentorship Program, 2021</p>
+      <p>Four simulated turtles draw four shapes at the same time.</p>
+      <ul class="facts">
+        <li><b>Nodes:</b> one Python script each for a rectangle, a square, a triangle and a star.</li>
+        <li><b>Control:</b> every script sends velocity commands to its own turtle.</li>
+        <li><b>Start:</b> one launch file opens all four simulations in separate namespaces.</li>
+      </ul>
+      <p class="tags">ROS, Python, launch files</p>
+      <p class="links"><a href="https://github.com/ROBODITYA/ROS-Mentoship-Program">Code</a></p>
+    </article>
+    <article id="p-fusion">
+      <h3>Differential drive robot design</h3>
+      <p class="meta">Mechanical design</p>
+      <p>A mobile robot with two driven wheels, designed in Fusion 360. The ten second video shows the model.</p>
+      <p class="tags">Fusion 360, CAD</p>
+      <p class="links"><a href="https://www.youtube.com/watch?v=AQne6WfT6k8">Video</a></p>
+    </article>
+  </div>
+
+  <div class="small">
+    <h3 id="p-small">Seven Arduino builds</h3>
+    <p class="meta">2020, designed and simulated in Tinkercad, programmed in C++</p>
+    <ul>
+      <li><img src="img/c-door.webp" width="700" height="420" alt="Arduino wired to a keypad, a servo and a display" loading="lazy"><h4>Door lock</h4><p>Type a four-digit code on a keypad and a servo opens the lock. An LCD and two LEDs show locked or unlocked, and the star or hash key locks it again.</p><p class="links"><a href="https://github.com/ROBODITYA/Door-Lock-Syatem" aria-label="Code for the door lock">Code</a></p></li>
+      <li><img src="img/c-gas.webp" width="700" height="420" alt="Arduino with a gas sensor, three LEDs and a buzzer" loading="lazy"><h4>Gas alarm</h4><p>An MQ-9 sensor measures gas in the air. A green, an orange and a red LED show the level, and a buzzer sounds at the highest one.</p><p class="links"><a href="https://github.com/ROBODITYA/MQ9-Gas-sensor" aria-label="Code for the gas alarm">Code</a></p></li>
+      <li><img src="img/c-motion.webp" width="700" height="420" alt="Arduino with a motion sensor, a buzzer and a display" loading="lazy"><h4>Motion alarm</h4><p>An infrared sensor notices when someone enters. The buzzer sounds and the LCD changes from “all clear” to a warning.</p><p class="links"><a href="https://github.com/ROBODITYA/PIR-Sensor-" aria-label="Code for the motion alarm">Code</a></p></li>
+      <li><img src="img/c-distance.webp" width="700" height="420" alt="Arduino with an ultrasonic sensor and a display" loading="lazy"><h4>Distance meter</h4><p>An HC-SR04 ultrasonic sensor times the echo, and the LCD shows the distance in centimetres, four times a second.</p><p class="links"><a href="https://github.com/ROBODITYA/Distance-Measurement-system-" aria-label="Code for the distance meter">Code</a></p></li>
+      <li><img src="img/c-temp.webp" width="700" height="420" alt="Arduino with a temperature sensor and a display" loading="lazy"><h4>Thermometer</h4><p>Reads an analogue TMP36 sensor, converts the voltage to degrees Celsius and shows it on an LCD twice a second.</p><p class="links"><a href="https://github.com/ROBODITYA/TEMP36-Sensor" aria-label="Code for the thermometer">Code</a></p></li>
+      <li><img src="img/c-tilt.webp" width="700" height="420" alt="Arduino with a tilt switch and an LED" loading="lazy"><h4>Tilt sensor</h4><p>A tilt switch triggers a hardware interrupt, which lights an LED for one second.</p><p class="links"><a href="https://github.com/ROBODITYA/Tilt-Sensor" aria-label="Code for the tilt sensor">Code</a></p></li>
+      <li><img src="img/c-quiz.webp" width="700" height="420" alt="Arduino with a keypad, a buzzer and a display" loading="lazy"><h4>Maths quiz</h4><p>A game for school students. It shuffles 20 questions, gives ten seconds for each answer on a keypad, and keeps the best score after switching off.</p><p class="links"><a href="https://github.com/ROBODITYA/Math_Quiz_using_Arduino" aria-label="Code for the maths quiz">Code</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience and education</h2>
+  <ol class="time">
+    <li><p>Since Oct 2025</p><div><h3>M.Sc. Automation and Robotics</h3><p class="meta">Technische Universität Dortmund</p><p>Automated driving, machine learning methods for engineers, scientific programming in MATLAB, process control lab.</p></div></li>
+    <li><p>Oct 2022 to Sept 2025</p><div><h3>Oracle Database Administrator</h3><p class="meta">Tata Consultancy Services, Mumbai</p><p>Kept databases stable for more than 150 users at peak load. Automated health checks, month-end refreshes and cloud console tasks, which cut the effort by 80%. Built pipelines that find and correct data differences between development and production.</p></div></li>
+    <li><p>Until Aug 2022</p><div><h3>Technical Coordinator, part-time</h3><p class="meta">Pro-Engineers Learning &amp; Research Center, Mumbai</p><p>Designed, built and tested electronics for four-wheeled robots over more than three development cycles, including multi-layer PCBs. Scripted firmware setup and regression tests, which cut manual test time by about 40%.</p></div></li>
+    <li><p>July 2020 to June 2022</p><div><h3>Head of Electronics, RGIT Robotics Club</h3><p class="meta">Mumbai</p><p>Led the electrical engineering of competition robots, from PCB layout to battery distribution. The team earned All India Ranks 8 and 13 in the design and fabrication stages at RoboCon 2021 and 2022.</p></div></li>
+    <li><p>June 2020 to May 2022</p><div><h3>B.E. Electronics and Telecommunications</h3><p class="meta">University of Mumbai</p><p>Final grade 1.7 (German scale).</p></div></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Robotics</dt><dd>ROS 2 Humble, Nav2, MoveIt, SLAM, AMCL, TF2, Gazebo, RViz, LiDAR, point clouds, NDT scan matching, sim-to-real transfer</dd></div>
+    <div><dt>Programming</dt><dd>Python (main language), C and C++, Embedded C, Bash, SQL, CMake, colcon, Git, Linux</dd></div>
+    <div><dt>Vision and learning</dt><dd>OpenCV, Bayesian optimization, surrogate modelling, machine learning coursework</dd></div>
+    <div><dt>Embedded</dt><dd>NVIDIA Jetson, Raspberry Pi, ESP-32, STM32, Arduino, SPI, I2C, UART, oscilloscope debugging</dd></div>
+    <div><dt>Hardware design</dt><dd>Altium Designer, EasyEDA, Proteus, multi-layer PCBs, power distribution, signal integrity, EMC, Fusion 360</dd></div>
+    <div><dt>Languages</dt><dd>Marathi (mother tongue), Hindi (native), English (C1), German (A2, working towards B1), Gujarati</dd></div>
+  </dl>
+  <h3>Videos</h3>
+  <ul class="vids">
+    <li><a href="https://www.youtube.com/watch?v=6oAASgKlWSk">SLAM navigation stack with AMCL localisation</a> 1:50</li>
+    <li><a href="https://www.youtube.com/watch?v=AQne6WfT6k8">Differential drive robot designed in Fusion 360</a> 0:10</li>
+    <li><a href="https://www.youtube.com/watch?v=rFVm-j-S8t0">A look at the e-Yantra competition</a> 3:58</li>
+    <li><a href="https://www.youtube.com/watch?v=Un7AXCsYzfo">Face mask detection with OpenCV and TensorFlow</a> 1:28</li>
+  </ul>
+</section>
+
+<section id="about">
+  <figure><img src="img/aaditya.webp" width="960" height="1280" alt="Portrait of Aaditya Auti, smiling, in a navy jacket and white shirt" loading="lazy"></figure>
+  <div>
+    <h2>It started with a bang</h2>
+    <p>In 6th grade I opened up a remote control car, because I wanted to know what made it move. I pulled out the motor and wanted to see it run on its own. I had no idea how many volts it needed, so I did what seemed logical: I put its wires straight into the wall socket.</p>
+    <p>The motor burst in my hands. We had guests at home that day. I was so scared that I ran out of the house.</p>
+    <p>The fear passed. The curiosity stayed. I kept opening every broken gadget I could find, just to see what was inside and how the parts moved. After 10th grade I chose a diploma because I wanted to learn with my hands, and then a degree in engineering, both in electronics and telecommunication. On the way I got to explore satellites, mechanical design and assembly, circuit design and code. I also burned a few components and development boards. I don’t call that failing. I call it experience.</p>
+    <p>After three years in the corporate world, working with databases, I knew where I wanted to be. I came back to robots and moved to Germany for my master’s.</p>
+    <blockquote>Stay curious enough to open it, and patient enough to make it better.</blockquote>
+    <p>The best part of this journey is that I now do things for real that I once only dreamt of. When a robot I worked on moves for the first time, and then does its job better than I hoped, nothing else feels like it. In those moments I am living the dream of that kid with the motor.</p>
+    <p>I didn’t get here alone. Thank you to my mentors, to everyone who taught me something along the way, and to the one person who guided me through every situation. A part of everything I build belongs to you.</p>
+    <p>Many more adventures are in the pipeline. Until then, I’ll keep learning. And these days, I check the voltage first.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h2>Get in touch</h2>
+    <p>I'm based in Dortmund and glad to hear about roles, research projects and open-source robotics.</p>
+  </div>
+  <div>
+    <p class="mail"><a href="mailto:aadityaauti@gmail.com">aadityaauti@gmail.com</a><button id="copy">Copy</button></p>
+    <p class="links"><a href="https://linkedin.com/in/aaditya-auti">LinkedIn</a><a href="https://github.com/ROBODITYA">GitHub</a><a href="https://youtube.com/@roboditya4196">YouTube</a></p>
+  </div>
+</footer>
+<script>
+// If the 3D intro cannot start (no WebGL, for example), turn the lights on and show the name as text.
+setTimeout(() => { const c = document.getElementById("cell"); if (!c.classList.contains("ready")) { c.classList.add("plain"); document.getElementById("stage").classList.add("lit"); } }, 5000);
+</script>
+<noscript><style>#stage{background:none;color:inherit}.fall{display:block}</style></noscript>
+<script src="planner.js"></script>
+<script src="flock.js"></script>
+<script type="module" src="intro.js"></script>
+<script type="module" src="cell.js"></script>
+<script type="module" src="serve.js"></script>
+<script type="module" src="spin.js"></script>
+</body>
+</html>
