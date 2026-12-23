@@ -221,13 +221,13 @@ function scan() {
 // ---------- What the robot does ----------
 const me = { x: HOME.x, z: HOME.z, h: HOME.h, v: 0, w: 0, lean: 0 };
 let queue = [], load = [], job = "idle", since = 0, now = 0, path = [], along = 0, target = null, moved = null, tableware = [], next = 0, calm = 0, touched = false, closest = 9;
-const tell = s => { if (say.textContent !== s) say.textContent = s; };
-const go = (j, s) => { job = j; since = now; if (s) tell(s); };
+const tell = (s, ...tables) => write(say, s, ...tables);
+const go = (j, s, ...tables) => { job = j; since = now; if (s) tell(s, ...tables); };
 function route(to) { target = to; path = plan({ x: me.x, z: me.z }, to); along = 0; }
 function order(i, byHand) {
   if (queue.includes(i) || load.some(l => l.i === i)) return;
   queue.push(i); if (byHand) touched = true;
-  if (job === "idle") calm = 9; else if (byHand) tell(`Table ${i + 1} is on the list.`);
+  if (job === "idle") calm = 9; else if (byHand) tell("Table {0} is on the list.", i + 1);
 }
 function drive(dt) {
   let best = along, d = 1e9;
@@ -252,18 +252,18 @@ function step(dt) {
   now += dt; const t = now - since;
   if (job === "idle") {
     calm += dt; if (!queue.length && calm > (touched ? 7 : 1.6)) order([2, 1, 3, 0][next++ % 4]);
-    if (queue.length) { load = queue.splice(0, 3).map((i, k) => { const d = dish(); d.g.position.set(-2.3, .885, -.1 + (k - 1) * .3); return { i, d, k }; }); go("load", load.length > 1 ? `Tables ${load.map(l => l.i + 1).join(" and ")} ordered. Loading the trays.` : `Table ${load[0].i + 1} ordered. Loading the tray.`); }
+    if (queue.length) { load = queue.splice(0, 3).map((i, k) => { const d = dish(); d.g.position.set(-2.3, .885, -.1 + (k - 1) * .3); return { i, d, k }; }); go("load", ["Table {0} ordered. Loading the tray.", "Tables {0} and {1} ordered. Loading the trays.", "Tables {0}, {1} and {2} ordered. Loading the trays."][load.length - 1], ...load.map(l => l.i + 1)); }
   } else if (job === "load") {
     for (const l of load) { const u = (t - .5 - l.k * .45) / .7; l.from ??= l.d.g.position.clone(); hop(l.d.g, l.from, trayAt(l.k), u, .28); }
-    if (t > 1.4 + load.length * .45) { route(tables[load[0].i].docked); go("drive", `Driving to table ${load[0].i + 1}.`); }
+    if (t > 1.4 + load.length * .45) { route(tables[load[0].i].docked); go("drive", "Driving to table {0}.", load[0].i + 1); }
   } else if (job === "drive") { if (drive(dt)) go("dock"); }
-  else if (job === "dock") { if (settle(dt)) { me.w = me.v = 0; go("serve", `Table ${load[0].i + 1}, your order is here.`); } }
+  else if (job === "dock") { if (settle(dt)) { me.w = me.v = 0; go("serve", "Table {0}, your order is here.", load[0].i + 1); } }
   else if (job === "serve") {
     const { i, d, k } = load[0], T = tables[i], guest = T.guests[T.turnsTo % 2];
     trays[k].position.x = .045 + .17 * (ease(t, 0, .45) - ease(t, 1.15, 1.6));
     if (t > .5) { d.from2 ??= trayAt(k); hop(d.g, d.from2, guest.place, (t - .5) / .75, .12); }
     if (t > 1.3 && d.age < 0) { d.age = 0; tableware.push(d); guest.joy = 0; T.wants = false; }
-    if (t > 2.6) { T.turnsTo++; load.shift(); if (load.length) { route(tables[load[0].i].docked); go("drive", `Next stop, table ${load[0].i + 1}.`); } else { route(HOME); go("back", "Back to the kitchen."); } }
+    if (t > 2.6) { T.turnsTo++; load.shift(); if (load.length) { route(tables[load[0].i].docked); go("drive", "Next stop, table {0}.", load[0].i + 1); } else { route(HOME); go("back", "Back to the kitchen."); } }
   } else if (job === "back") { if (drive(dt)) go("park"); }
   else if (job === "park" && settle(dt)) { me.v = me.w = 0; calm = 0; go("idle", "Tap a table to order."); }
   place();
@@ -315,7 +315,7 @@ function draw() { pose(); view(); renderer.render(scene, cam); }
 function fit() { if (!box.clientWidth) return; renderer.setPixelRatio(min(devicePixelRatio || 1, 2)); renderer.setSize(box.clientWidth, box.clientHeight, false); cam.aspect = box.clientWidth / box.clientHeight; cam.updateProjectionMatrix(); draw(); }
 let last = 0, owed = 0, raf = 0, seen = false, on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function tick(t) { owed += min(.1, (t - last) / 1000); last = t; let n = 0; while (owed >= FRAME) { step(FRAME); owed -= FRAME; n++; } if (n) draw(); raf = requestAnimationFrame(tick); }
-function run() { cancelAnimationFrame(raf); raf = 0; btn.textContent = on ? "Pause" : "Play"; if (on && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+function run() { cancelAnimationFrame(raf); raf = 0; write(btn, on ? "Pause" : "Play"); if (on && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 const pick = e => { const r = cv.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(ptr, cam); return ray.intersectObjects(tables.map(t => t.hit))[0]?.object.userData.table ?? -1; };
 const ask = i => { if (i < 0) return; if (!on) { on = true; run(); } order(i, true); };

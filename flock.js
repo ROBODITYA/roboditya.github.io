@@ -51,7 +51,7 @@ function frame(t) {
   while (due >= STEP) { step(); due -= STEP; }
   draw(due / STEP);
 }
-const go = () => { btn.textContent = on ? "Pause" : "Play"; if (on && seen && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+const go = () => { write(btn, on ? "Pause" : "Play"); if (on && seen && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 for (let i = 0; i < 60; i++) step(); // start with groups already formed
 draw(0); go(); btn.hidden = false;
 btn.addEventListener("click", () => { on = !on; go(); });

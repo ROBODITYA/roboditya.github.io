@@ -35,7 +35,7 @@ async function start() {
     table.rotation.y += speed * dt * 2 * Math.PI / LAP; draw();
     raf = seen && (on || held !== null || speed > .01) ? requestAnimationFrame(tick) : 0;
   }
-  const run = () => { btn.textContent = on ? "Pause" : "Play"; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const run = () => { write(btn, on ? "Pause" : "Play"); if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   const mood = () => { const night = document.documentElement.dataset.look === "dark"; M.tablet.color.set(night ? 0x35606b : 0x12343b); draw(); }; // keeps the tablet visible on dark
   const fit = () => { if (!box.clientWidth) return; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(box.clientWidth, box.clientHeight, false); cam.aspect = box.clientWidth / box.clientHeight; cam.updateProjectionMatrix(); draw(); };
   cv.addEventListener("pointerdown", e => { held = e.clientX; cv.setPointerCapture(e.pointerId); run(); });

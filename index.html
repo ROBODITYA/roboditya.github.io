@@ -11,6 +11,7 @@
 <link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
 <script>
 // Theme: the visitor's own choice if there is one, otherwise what their device uses. Set before the page paints.
 {
@@ -31,7 +32,8 @@
 <body>
 <header>
   <p class="who"><span>Who builds these robots?</span><a href="#top">Aaditya Auti</a></p>
-  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><button id="look" aria-label="Dark theme" title="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></svg></button></nav>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="tools"><button id="look" aria-label="Dark theme" title="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></svg></button><div class="lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button></div></div>
 </header>
 <main id="top">
 <section class="hero">
@@ -388,6 +390,7 @@
 setTimeout(() => { const c = document.getElementById("cell"); if (!c.classList.contains("ready")) { c.classList.add("plain"); document.getElementById("stage").classList.add("lit"); } }, 5000);
 </script>
 <noscript><style>#stage{background:none;color:inherit}.fall{display:block}</style></noscript>
+<script>startLanguages();</script>
 <script src="planner.js"></script>
 <script src="flock.js"></script>
 <script type="module" src="intro.js"></script>

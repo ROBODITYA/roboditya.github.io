@@ -122,7 +122,7 @@ function fit() {
 let now = 9, last = 0, raf = 0, seen = false, on = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function tick(t) { now += Math.min(.05, (t - last) / 1000); last = t; pose(now); draw(); raf = requestAnimationFrame(tick); }
 function run() {
-  cancelAnimationFrame(raf); raf = 0; btn.textContent = on ? "Pause" : "Play";
+  cancelAnimationFrame(raf); raf = 0; write(btn, on ? "Pause" : "Play");
   if (on && seen) { last = performance.now(); raf = requestAnimationFrame(tick); }
 }
 // Find a first pose for each arm: try a few directions until the solver lands on one.

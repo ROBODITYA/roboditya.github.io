@@ -168,8 +168,8 @@ function place(d) { // put the robot d cells along the route
   }
 }
 function say(done) {
-  const n = plan.nodes.length.toLocaleString("en"), m = (lengthOf(route) * CELL).toFixed(1);
-  stat.textContent = `${done ? "Goal reached." : "Path found."} ${mode.toUpperCase()} used ${n} nodes for a ${m} m path.`;
+  const n = plan.nodes.length, m = lengthOf(route) * CELL;
+  write(stat, (done ? "Goal reached." : "Path found.") + " {0} used {1} nodes for a {2} m path.", mode.toUpperCase(), l => n.toLocaleString(l), l => m.toLocaleString(l, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 }
 function tick(t) {
   const dt = Math.min(50, t - last || 16); last = t;
@@ -187,10 +187,10 @@ function go(to, instant) {
   goal = nearestFree(to, reach);
   const from = { x: robot.x, y: robot.y };
   plan = (mode === "rrt" ? rrt : prm)(from, goal);
-  if (!plan.path) { route = null; shown = 1e9; stat.textContent = "No path found this time. Try another goal."; draw(); return; }
+  if (!plan.path) { route = null; shown = 1e9; write(stat, "No path found this time. Try another goal."); draw(); return; }
   route = smooth(plan.path); shown = 0; gone = 0; last = 0;
   if (still.matches) { shown = 1e9; place(1e9); say(true); draw(); return; }
-  if (instant) { shown = 1e9; say(false); } else stat.textContent = "Planning a path…";
+  if (instant) { shown = 1e9; say(false); } else write(stat, "Planning a path…");
   draw(); raf = requestAnimationFrame(tick);
 }
 const size = new ResizeObserver(() => { cv.width = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); cv.height = Math.round(cv.width * H / W); scale = cv.width / W; draw(); });
@@ -208,8 +208,8 @@ go({ x: 216, y: 52 }, true);
 
 const copy = document.getElementById("copy");
 copy.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText("aadityaauti@gmail.com"); copy.textContent = "Copied"; }
-  catch { copy.textContent = "Select and copy"; }
-  setTimeout(() => copy.textContent = "Copy", 2000);
+  try { await navigator.clipboard.writeText("aadityaauti@gmail.com"); write(copy, "Copied"); }
+  catch { write(copy, "Select and copy"); }
+  setTimeout(() => write(copy, "Copy"), 2000);
 });
 }
